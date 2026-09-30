@@ -1,7 +1,7 @@
 import live01 from "../assets/optimized/urfi.webp";
 import live02 from "../assets/optimized/l.webp";
 import live03 from "../assets/optimized/amaal.webp";
-import live04 from "../assets/Kalish.jpg";
+import live04 from "../assets/optimized/Kalish.webp";
 import live05 from "../assets/optimized/shradha.webp";
 
 export interface Photo {

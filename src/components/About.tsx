@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import portrait from "../assets/n.jpg";
+import portrait from "../assets/optimized/n.webp";
 import "./About.css";
 
 gsap.registerPlugin(ScrollTrigger);
