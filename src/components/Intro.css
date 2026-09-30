@@ -1,0 +1,36 @@
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.intro-line {
+  font-family: var(--font-serif);
+  font-size: clamp(20px, 3vw, 42px);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  will-change: transform, opacity;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.intro-cursor {
+  margin-left: 4px;
+  animation: introBlink 0.8s infinite;
+  font-family: var(--font-sans);
+  font-weight: 300;
+  color: var(--color-muted);
+}
+
+@keyframes introBlink {
+  0%, 45% { opacity: 1; }
+  46%, 100% { opacity: 0; }
+}

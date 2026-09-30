@@ -1,0 +1,335 @@
+.camera-scene {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 700px;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+.camera-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.camera-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  will-change: transform, filter;
+  /* GSAP handles initial animation */
+}
+
+.camera-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(9, 9, 9, 0.45) 0%,
+    rgba(9, 9, 9, 0.1) 40%,
+    rgba(9, 9, 9, 0.3) 70%,
+    rgba(9, 9, 9, 0.9) 100%
+  );
+}
+
+
+/* =========================================================
+   CAMERA UI
+========================================================= */
+
+.camera-ui {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  padding: 40px;
+  font-size: 10px;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  pointer-events: none;
+  color: rgba(255, 255, 255, 0.85);
+  will-change: opacity;
+}
+
+.camera-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.camera-status {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.battery {
+  letter-spacing: -2px;
+  opacity: 0.9;
+}
+
+
+/* =========================================================
+   FOCUS
+========================================================= */
+
+.focus-area {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  mix-blend-mode: overlay;
+}
+
+.focus-corners {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 25vw;
+  height: 35vh;
+  min-width: 200px;
+  min-height: 150px;
+  transform: translate(-50%, -50%);
+  opacity: 0.4;
+  animation: focusAcquire 2s cubic-bezier(0.16, 1, 0.3, 1) 1.5s forwards;
+}
+
+@keyframes focusAcquire {
+  0% { transform: translate(-50%, -50%) scale(1.4); opacity: 0; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 0.4; }
+}
+
+.corner {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+}
+
+.top-left { top: 0; left: 0; border-top: 1px solid currentColor; border-left: 1px solid currentColor; }
+.top-right { top: 0; right: 0; border-top: 1px solid currentColor; border-right: 1px solid currentColor; }
+.bottom-left { bottom: 0; left: 0; border-bottom: 1px solid currentColor; border-left: 1px solid currentColor; }
+.bottom-right { right: 0; bottom: 0; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; }
+
+.focus-cross {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 300;
+  opacity: 0.5;
+}
+
+.focus-label {
+  position: absolute;
+  left: calc(50% + 13vw);
+  top: calc(50% - 18vh);
+  font-size: 9px;
+  opacity: 0.7;
+}
+
+.focus-locked {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 18vh + 20px);
+  transform: translateX(-50%);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  opacity: 0;
+  animation: focusLocked 0.5s ease 3s forwards;
+}
+
+@keyframes focusLocked {
+  from { opacity: 0; transform: translateX(-50%) translateY(5px); }
+  to { opacity: 0.7; transform: translateX(-50%) translateY(0); }
+}
+
+
+/* =========================================================
+   CAMERA BOTTOM
+========================================================= */
+
+.camera-bottom {
+  position: absolute;
+  left: 40px;
+  right: 40px;
+  bottom: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.recording {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.recording > span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff3333;
+  box-shadow: 0 0 8px rgba(255, 51, 51, 0.4);
+  animation: recordingPulse 1.5s infinite;
+}
+
+@keyframes recordingPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.settings {
+  display: flex;
+  gap: 30px;
+}
+
+
+/* =========================================================
+   NAME
+========================================================= */
+
+.camera-name {
+  position: absolute;
+  z-index: 7;
+  left: 6vw;
+  bottom: 15vh;
+  color: var(--color-accent);
+}
+
+.profession {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  display: block;
+  margin-bottom: 20px;
+  color: rgba(255,255,255,0.7);
+}
+
+.name-wrapper {
+  overflow: hidden;
+}
+
+.camera-name .name {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(80px, 14vw, 220px);
+  font-weight: 400;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  font-style: normal;
+}
+
+.camera-name .name span {
+  display: block;
+  transform-origin: left bottom;
+}
+
+.hero-subtitle {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  display: block;
+  margin-top: 30px;
+  color: rgba(255,255,255,0.7);
+}
+
+
+/* =========================================================
+   SCROLL
+========================================================= */
+
+.hero-scroll {
+  position: absolute;
+  z-index: 7;
+  right: 40px;
+  bottom: 40px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  writing-mode: vertical-rl;
+  opacity: 0.7;
+}
+
+.hero-scroll i {
+  width: 1px;
+  height: 60px;
+  background: rgba(255,255,255,0.4);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-scroll i::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background: white;
+  animation: scrollLine 2s cubic-bezier(0.77, 0, 0.175, 1) infinite;
+}
+
+@keyframes scrollLine {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(200%); }
+}
+
+@media (max-width: 768px) {
+  .camera-ui {
+    padding: 24px;
+  }
+  
+  .camera-bottom {
+    left: 24px;
+    right: 24px;
+    bottom: 24px;
+  }
+  
+  .hero-scroll {
+    right: 24px;
+    bottom: 24px;
+  }
+  
+  .camera-name {
+    left: 24px;
+    bottom: 12vh;
+  }
+  
+  .camera-name .name {
+    font-size: 22vw;
+  }
+  
+  .settings {
+    gap: 15px;
+  }
+  
+  .focus-corners {
+    width: 60vw;
+    height: 40vh;
+  }
+  
+  .focus-label {
+    left: calc(50% + 30vw);
+    top: calc(50% - 20vh);
+  }
+  
+  .focus-locked {
+    top: calc(50% + 20vh + 15px);
+  }
+}

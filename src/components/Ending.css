@@ -1,0 +1,136 @@
+.ending {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding: 15vh 7vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--color-bg);
+  color: var(--color-text);
+  overflow: hidden;
+}
+
+.ending-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+}
+
+/* =========================================================
+   LABEL
+========================================================= */
+
+.ending-label {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  margin-bottom: 8vh;
+  opacity: 0.5;
+  text-transform: uppercase;
+}
+
+/* =========================================================
+   LINE
+========================================================= */
+
+.ending-line {
+  width: 100%;
+  height: 1px;
+  margin-bottom: 8vh;
+  background: rgba(0, 0, 0, 0.1);
+  transform-origin: left center;
+}
+
+/* =========================================================
+   TITLE
+========================================================= */
+
+.ending-title {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-serif);
+  font-size: clamp(60px, 11vw, 160px);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  overflow: hidden;
+}
+
+.ending-title span {
+  display: block;
+}
+
+.ending-title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--color-muted);
+}
+
+/* =========================================================
+   SOCIAL LINKS
+========================================================= */
+
+.ending-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4rem 2rem;
+  margin-top: 6vh;
+}
+
+.ending-socials a {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.65;
+  transition: opacity 0.25s ease;
+}
+
+.ending-socials a:hover {
+  opacity: 1;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.ending-footer {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding-top: 25px;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  font-family: var(--font-sans);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  opacity: 0.5;
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+  .ending {
+    padding: 12vh 6vw;
+  }
+
+  .ending-label {
+    margin-bottom: 6vh;
+  }
+
+  .ending-line {
+    margin-bottom: 6vh;
+  }
+
+  .ending-title {
+    font-size: 18vw;
+  }
+
+  .ending-footer {
+    font-size: 8px;
+    letter-spacing: 0.15em;
+  }
+}
