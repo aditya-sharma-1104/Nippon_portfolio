@@ -21,6 +21,13 @@ function SelectedFrames({ onOpenPhoto }: SelectedFramesProps) {
 
     if (!section || !gallery) return;
 
+    const progressElement =
+      section.querySelector<HTMLElement>(".gallery-progress");
+    const progressFill =
+      section.querySelector<HTMLElement>(".progress-fill");
+    const endMarker =
+      section.querySelector<HTMLElement>(".film-end-marker");
+
     const ctx = gsap.context(() => {
       const getDistance = () =>
         Math.max(0, gallery.scrollWidth - window.innerWidth);
@@ -28,106 +35,178 @@ function SelectedFrames({ onOpenPhoto }: SelectedFramesProps) {
       const horizontalTween = gsap.to(gallery, {
         x: () => -getDistance(),
         ease: "none",
+
         scrollTrigger: {
           id: "filmGallery",
           trigger: section,
           start: "top top",
-          end: () => `+=${Math.max(getDistance() * 1.2, window.innerHeight * 1.8)}`,
+
+          end: () =>
+            `+=${Math.max(
+              getDistance() * 1.25,
+              window.innerHeight * 1.9
+            )}`,
+
           pin: true,
-          scrub: 1.15,
+          scrub: 1.1,
           anticipatePin: 1,
           invalidateOnRefresh: true,
           pinSpacing: true,
 
           onUpdate: (self) => {
-            const progress = section.querySelector(
-              ".gallery-progress"
-            ) as HTMLElement | null;
-
-            if (progress) {
-              progress.textContent = `${Math.round(
+            if (progressElement) {
+              progressElement.textContent = `${Math.round(
                 self.progress * 100
               )
                 .toString()
                 .padStart(2, "0")}%`;
             }
 
-            const fill = section.querySelector(
-              ".progress-fill"
-            ) as HTMLElement | null;
+            if (progressFill) {
+              progressFill.style.transform = `scaleX(${self.progress})`;
+            }
 
-            if (fill) {
-              fill.style.transform = `scaleX(${self.progress})`;
+            if (endMarker) {
+              const endProgress = gsap.utils.clamp(
+                0,
+                1,
+                (self.progress - 0.72) / 0.28
+              );
+
+              endMarker.style.setProperty(
+                "--end-progress",
+                endProgress.toString()
+              );
             }
           },
         },
       });
 
-      const cards = gsap.utils.toArray<HTMLElement>(".photo-card");
+      /*
+       * PHOTO REVEAL
+       *
+       * Much softer than the previous blur-heavy reveal.
+       * The images now feel like actual photographs entering
+       * a film strip rather than UI cards loading.
+       */
+
+      const cards = gsap.utils.toArray<HTMLElement>(
+        ".photo-card"
+      );
 
       cards.forEach((card, index) => {
         gsap.fromTo(
           card,
           {
-            opacity: 0.25,
-            scale: 0.96,
-            filter: "blur(6px)",
+            opacity: 0.35,
+            scale: 0.975,
           },
           {
             opacity: 1,
             scale: 1,
-            filter: "blur(0px)",
             ease: "none",
 
             scrollTrigger: {
               id: `filmReveal-${index}`,
               trigger: card,
               containerAnimation: horizontalTween,
-              start: "left 90%",
-              end: "left 58%",
+              start: "left 88%",
+              end: "left 55%",
               scrub: true,
             },
           }
         );
       });
 
-      // Heading entrance
+      /*
+       * HEADING
+       */
+
       gsap.fromTo(
         ".film-heading",
         {
           opacity: 0,
-          y: 30,
+          y: 35,
         },
         {
           opacity: 1,
           y: 0,
-          duration: 1,
+          duration: 1.1,
           ease: "power3.out",
+
           scrollTrigger: {
             trigger: section,
-            start: "top 90%",
+            start: "top 85%",
             toggleActions: "play none none reverse",
           },
         }
       );
 
-      // Small entrance for first image
+      /*
+       * Small cinematic line beneath heading
+       */
+
       gsap.fromTo(
-        ".photo-card:first-child",
+        ".film-heading-line",
         {
-          y: 45,
-          opacity: 0,
+          scaleX: 0,
         },
         {
-          y: 0,
-          opacity: 1,
-          duration: 1.1,
-          delay: 0.15,
+          scaleX: 1,
+          duration: 1.2,
           ease: "power3.out",
+
           scrollTrigger: {
             trigger: section,
-            start: "top 80%",
+            start: "top 82%",
             toggleActions: "play none none reverse",
+          },
+        }
+      );
+
+      /*
+       * END OF ROLL
+       */
+
+      gsap.fromTo(
+        ".gallery-footer",
+        {
+          opacity: 0,
+          y: 20,
+        },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          ease: "power3.out",
+
+          scrollTrigger: {
+            trigger: section,
+            start: "bottom 85%",
+            toggleActions: "play none none reverse",
+          },
+        }
+      );
+
+      /*
+       * Keep the ending of the film roll subtly soft
+       * as the gallery hands off to the next section.
+       */
+      gsap.fromTo(
+        ".film-end-marker",
+        {
+          filter: "blur(0px)",
+        },
+        {
+          filter: "blur(0.8px)",
+          ease: "none",
+
+          scrollTrigger: {
+            trigger: ".film-end-marker",
+            containerAnimation: horizontalTween,
+            start: "left 38%",
+            end: "left 10%",
+            scrub: true,
           },
         }
       );
@@ -147,7 +226,10 @@ function SelectedFrames({ onOpenPhoto }: SelectedFramesProps) {
     };
   }, []);
 
-  // Custom cursor
+  /*
+   * CUSTOM VIEW CURSOR
+   */
+
   useEffect(() => {
     const cursor = cursorRef.current;
 
@@ -157,23 +239,27 @@ function SelectedFrames({ onOpenPhoto }: SelectedFramesProps) {
       gsap.to(cursor, {
         x: event.clientX,
         y: event.clientY,
-        duration: 0.28,
+        duration: 0.25,
         ease: "power3.out",
         overwrite: true,
       });
     };
 
-    const images = gsap.utils.toArray<HTMLElement>(".photo-image");
+    const images = gsap.utils.toArray<HTMLElement>(
+      ".photo-image"
+    );
 
     const enterImage = (event: Event) => {
-      const target = event.currentTarget as HTMLElement;
+      const target =
+        event.currentTarget as HTMLElement;
 
       cursor.classList.add("view-cursor-visible");
       target.classList.add("photo-image-active");
     };
 
     const leaveImage = (event: Event) => {
-      const target = event.currentTarget as HTMLElement;
+      const target =
+        event.currentTarget as HTMLElement;
 
       cursor.classList.remove("view-cursor-visible");
       target.classList.remove("photo-image-active");
@@ -187,28 +273,45 @@ function SelectedFrames({ onOpenPhoto }: SelectedFramesProps) {
     });
 
     return () => {
-      window.removeEventListener("mousemove", moveCursor);
+      window.removeEventListener(
+        "mousemove",
+        moveCursor
+      );
 
       images.forEach((image) => {
-        image.removeEventListener("mouseenter", enterImage);
-        image.removeEventListener("mouseleave", leaveImage);
+        image.removeEventListener(
+          "mouseenter",
+          enterImage
+        );
+
+        image.removeEventListener(
+          "mouseleave",
+          leaveImage
+        );
       });
     };
   }, []);
 
   return (
-    <section className="film-section" ref={sectionRef}>
-      {/* HEADING */}
+    <section
+      className="film-section"
+      ref={sectionRef}
+    >
+      {/* =====================================================
+          HEADING
+      ===================================================== */}
 
       <div className="film-heading">
         <div className="film-heading-title">
-          <span>01</span>
+          <span>01 / SELECTED WORK</span>
 
           <h2>
             Selected
             <br />
             <em>Frames.</em>
           </h2>
+
+          <div className="film-heading-line" />
         </div>
 
         <p>
@@ -220,24 +323,40 @@ function SelectedFrames({ onOpenPhoto }: SelectedFramesProps) {
         </p>
       </div>
 
-      {/* GALLERY */}
+      {/* =====================================================
+          GALLERY
+      ===================================================== */}
 
-      <div className="film-gallery" ref={galleryRef}>
+      <div
+        className="film-gallery"
+        ref={galleryRef}
+      >
         {photos.map((photo, index) => (
           <article
-            className={`photo-card ${index === 0
+            className={`photo-card ${
+              index === 0
                 ? "photo-card-large"
                 : index === 1
                   ? "photo-card-small"
                   : index === 2
                     ? "photo-card-tall"
                     : "photo-card-wide"
-              }`}
+            }`}
             key={photo.number}
           >
             <div
               className="photo-image"
               onClick={() => onOpenPhoto(index)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(event) => {
+                if (
+                  event.key === "Enter" ||
+                  event.key === " "
+                ) {
+                  onOpenPhoto(index);
+                }
+              }}
             >
               <img
                 src={photo.src}
@@ -245,31 +364,77 @@ function SelectedFrames({ onOpenPhoto }: SelectedFramesProps) {
                 draggable="false"
               />
 
+              {/* Camera-style corner information */}
+
               <div className="photo-corner-label">
-                {photo.number}
+                <span>FRAME</span>
+                <strong>{photo.number}</strong>
               </div>
 
-              <div className="photo-overlay">
-                <span>{photo.number}</span>
+              <div className="photo-top-meta">
+                <span>35MM</span>
+                <span>F1.8</span>
+              </div>
 
-                <span>OPEN FRAME</span>
+              {/* Hover overlay */}
+
+              <div className="photo-overlay">
+                <span>{photo.camera}</span>
+
+                <span className="open-frame">
+                  OPEN FRAME
+                  <i />
+                </span>
               </div>
             </div>
 
-            <div className="photo-info">
-              <span>{photo.number}</span>
+            {/* Photo metadata */}
 
-              <div>
+            <div className="photo-info">
+              <span className="photo-info-number">
+                {photo.number}
+              </span>
+
+              <div className="photo-info-main">
                 <strong>{photo.title}</strong>
 
                 <small>{photo.meta}</small>
               </div>
+
+              <span className="photo-info-index">
+                {String(index + 1).padStart(2, "0")} /{" "}
+                {String(photos.length).padStart(2, "0")}
+              </span>
             </div>
           </article>
         ))}
+
+        {/* ===================================================
+            END OF FILM
+        =================================================== */}
+
+        <div className="film-end-marker">
+          <div className="film-end-top">
+            <span>END</span>
+            <span>OF</span>
+            <span>ROLL</span>
+          </div>
+
+          <div className="film-end-line" />
+
+          <div className="film-end-reel">
+            <span />
+            <span />
+            <span />
+          </div>
+
+          <small>ROLL 01 · NO MORE FRAMES</small>
+        </div>
       </div>
 
-      {/* FOOTER */}
+      {/* =====================================================
+          FOOTER
+      ===================================================== */}
 
       <div className="gallery-footer">
         <div className="gallery-end">
@@ -278,7 +443,9 @@ function SelectedFrames({ onOpenPhoto }: SelectedFramesProps) {
         </div>
 
         <div className="gallery-progress-wrapper">
-          <span className="gallery-progress">00%</span>
+          <span className="gallery-progress">
+            00%
+          </span>
 
           <div className="progress-track">
             <div className="progress-fill" />
@@ -286,7 +453,9 @@ function SelectedFrames({ onOpenPhoto }: SelectedFramesProps) {
         </div>
       </div>
 
-      {/* CUSTOM CURSOR */}
+      {/* =====================================================
+          CUSTOM CURSOR
+      ===================================================== */}
 
       <div
         className="global-view-cursor"

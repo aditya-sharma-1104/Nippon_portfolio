@@ -18,9 +18,9 @@
   color: #0a0a0a;
 }
 
-/* --------------------------------------------------
-   BACKGROUND GRID
--------------------------------------------------- */
+/* ==================================================
+   GRID
+================================================== */
 
 .transition-grid {
   position: absolute;
@@ -47,16 +47,16 @@
   pointer-events: none;
 }
 
-/* --------------------------------------------------
-   PHOTO 3D SPACE
--------------------------------------------------- */
+/* ==================================================
+   PHOTO SPACE
+================================================== */
 
 .transition-perspective {
   position: absolute;
 
   inset: 0;
 
-  z-index: 3;
+  z-index: 5;
 
   perspective: 1400px;
 
@@ -75,9 +75,9 @@
   transform-style: preserve-3d;
 }
 
-/* --------------------------------------------------
+/* ==================================================
    PHOTO ANCHOR
--------------------------------------------------- */
+================================================== */
 
 .transition-photo-anchor {
   position: absolute;
@@ -94,9 +94,9 @@
   will-change: transform;
 }
 
-/* --------------------------------------------------
+/* ==================================================
    PHOTO
--------------------------------------------------- */
+================================================== */
 
 .transition-photo-motion {
   position: relative;
@@ -163,14 +163,14 @@
   user-select: none;
 }
 
-/* --------------------------------------------------
+/* ==================================================
    TOP HUD
--------------------------------------------------- */
+================================================== */
 
 .transition-top {
   position: absolute;
 
-  z-index: 40;
+  z-index: 50;
 
   top: 6vh;
 
@@ -200,14 +200,14 @@
   pointer-events: none;
 }
 
-/* --------------------------------------------------
+/* ==================================================
    CENTER CONTENT
--------------------------------------------------- */
+================================================== */
 
 .transition-content {
   position: absolute;
 
-  z-index: 50;
+  z-index: 100;
 
   top: 50%;
   left: 50%;
@@ -229,10 +229,10 @@
 }
 
 /*
-  Very subtle center wash.
+  Soft center wash.
 
-  It protects the typography from the photographs
-  without looking like a white box.
+  This makes the typography remain readable
+  even when photographs pass behind it.
 */
 .transition-content::before {
   content: "";
@@ -241,8 +241,8 @@
 
   z-index: -1;
 
-  width: 135%;
-  height: 155%;
+  width: 145%;
+  height: 170%;
 
   left: 50%;
   top: 50%;
@@ -253,22 +253,22 @@
   background:
     radial-gradient(
       ellipse at center,
-      rgba(244, 244, 242, 0.98) 0%,
-      rgba(244, 244, 242, 0.91) 38%,
+      rgba(244, 244, 242, 0.99) 0%,
+      rgba(244, 244, 242, 0.94) 35%,
       rgba(244, 244, 242, 0) 76%
     );
 
   pointer-events: none;
 }
 
-/* --------------------------------------------------
+/* ==================================================
    TITLE
--------------------------------------------------- */
+================================================== */
 
 .transition-title {
   position: relative;
 
-  z-index: 5;
+  z-index: 10;
 
   display: flex;
 
@@ -293,32 +293,34 @@
   color: #090909;
 
   text-align: center;
+
+  white-space: nowrap;
+
+  opacity: 0;
 }
 
 .transition-title-line {
-  overflow: hidden;
-
   display: block;
 
-  height: 0.9em;
+  overflow: visible;
+
+  height: auto;
+
+  line-height: 0.83;
 }
 
 .transition-title-line span {
   display: inline-block;
-
-  opacity: 1;
-
-  will-change: transform;
 }
 
-/* --------------------------------------------------
+/* ==================================================
    SUBTITLE
--------------------------------------------------- */
+================================================== */
 
 .transition-subtitle {
   position: relative;
 
-  z-index: 5;
+  z-index: 10;
 
   margin: 1.65rem 0 0;
 
@@ -336,22 +338,20 @@
 
   line-height: 1.5;
 
-  letter-spacing: -0.01em;
-
   color:
     rgba(10, 10, 10, 0.62);
 
   opacity: 0;
 }
 
-/* --------------------------------------------------
+/* ==================================================
    BOTTOM HUD
--------------------------------------------------- */
+================================================== */
 
 .transition-bottom {
   position: absolute;
 
-  z-index: 60;
+  z-index: 110;
 
   left: 5vw;
   right: 5vw;
@@ -410,9 +410,9 @@
   text-align: right;
 }
 
-/* --------------------------------------------------
+/* ==================================================
    TABLET
--------------------------------------------------- */
+================================================== */
 
 @media (max-width: 900px) {
   .transition-section {
@@ -440,9 +440,9 @@
   }
 }
 
-/* --------------------------------------------------
+/* ==================================================
    MOBILE
--------------------------------------------------- */
+================================================== */
 
 @media (max-width: 600px) {
   .transition-section {
@@ -469,6 +469,12 @@
     font-size:
       clamp(2.8rem, 15vw, 4.8rem);
 
+    line-height: 0.86;
+
+    white-space: normal;
+  }
+
+  .transition-title-line {
     line-height: 0.86;
   }
 
@@ -500,7 +506,7 @@
   }
 
   .transition-content::before {
-    width: 150%;
-    height: 145%;
+    width: 160%;
+    height: 150%;
   }
 }

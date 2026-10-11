@@ -45,73 +45,19 @@ const images: TransitionImage[] = Object.entries(imageModules)
         .replace(/[-_]+/g, " ") ?? "Photograph",
   }));
 
-/*
-  The photos deliberately frame the typography.
-  They still originate from the exact center,
-  expand outward, hold, and then leave the frame.
-*/
 function getLayout(index: number, total: number): PhotoLayout {
   const layouts = [
-    {
-      xVw: -34,
-      yVh: -20,
-      rotateX: -5,
-      rotateY: 8,
-      rotateZ: -7,
-    },
-    {
-      xVw: 34,
-      yVh: -20,
-      rotateX: 5,
-      rotateY: -8,
-      rotateZ: 7,
-    },
-    {
-      xVw: -40,
-      yVh: 3,
-      rotateX: 3,
-      rotateY: 10,
-      rotateZ: -4,
-    },
-    {
-      xVw: 40,
-      yVh: 4,
-      rotateX: -3,
-      rotateY: -10,
-      rotateZ: 4,
-    },
-    {
-      xVw: -31,
-      yVh: 27,
-      rotateX: -4,
-      rotateY: 8,
-      rotateZ: 6,
-    },
-    {
-      xVw: 31,
-      yVh: 27,
-      rotateX: 4,
-      rotateY: -8,
-      rotateZ: -6,
-    },
-    {
-      xVw: -17,
-      yVh: -32,
-      rotateX: 4,
-      rotateY: 6,
-      rotateZ: -5,
-    },
-    {
-      xVw: 17,
-      yVh: 32,
-      rotateX: -4,
-      rotateY: -6,
-      rotateZ: 5,
-    },
+    { xVw: -34, yVh: -20, rotateX: -5, rotateY: 8, rotateZ: -7 },
+    { xVw: 34, yVh: -20, rotateX: 5, rotateY: -8, rotateZ: 7 },
+    { xVw: -40, yVh: 3, rotateX: 3, rotateY: 10, rotateZ: -4 },
+    { xVw: 40, yVh: 4, rotateX: -3, rotateY: -10, rotateZ: 4 },
+    { xVw: -31, yVh: 27, rotateX: -4, rotateY: 8, rotateZ: 6 },
+    { xVw: 31, yVh: 27, rotateX: 4, rotateY: -8, rotateZ: -6 },
+    { xVw: -17, yVh: -32, rotateX: 4, rotateY: 6, rotateZ: -5 },
+    { xVw: 17, yVh: 32, rotateX: -4, rotateY: -6, rotateZ: 5 },
   ];
 
   const position = layouts[index % layouts.length];
-
   const ring = index % 3;
 
   return {
@@ -121,15 +67,10 @@ function getLayout(index: number, total: number): PhotoLayout {
     rotateX: position.rotateX,
     rotateY: position.rotateY,
     rotateZ: position.rotateZ,
-
     width: `clamp(125px, ${8 + (index % 3) * 1.3}vw, 220px)`,
-
     aspectRatio: index % 3 === 0 ? 0.78 : 0.72,
-
     scale: 0.92 + (index % 3) * 0.04,
-
-    zIndex: 20 + index,
-
+    zIndex: 10 + index,
     stagger: total <= 1 ? 0 : index / (total - 1),
   };
 }
@@ -147,19 +88,49 @@ function Transition() {
         ".transition-photo-motion"
       );
 
-      gsap.set(".transition-stage", {
-        transformPerspective: 1400,
-        transformStyle: "preserve-3d",
+      /*
+       * ------------------------------------------
+       * INITIAL PHOTO STATE
+       * ------------------------------------------
+       */
+
+      gsap.set(photos, {
+        x: 0,
+        y: 0,
+        z: -1000,
+        scale: 0.025,
+        rotationX: 0,
+        rotationY: 0,
+        rotationZ: 0,
+        opacity: 0,
       });
 
       /*
-        Main cinematic timeline:
-        1. Photos emerge from center
-        2. Typography appears
-        3. Photos frame the typography
-        4. Composition holds
-        5. Photos move away
-      */
+       * ------------------------------------------
+       * INITIAL TEXT STATE
+       * ------------------------------------------
+       *
+       * The text starts invisible and small.
+       * It will appear from the center.
+       */
+
+      gsap.set(".transition-title", {
+        opacity: 0,
+        scale: 0.92,
+        y: 35,
+      });
+
+      gsap.set(".transition-subtitle", {
+        opacity: 0,
+        y: 20,
+      });
+
+      /*
+       * ------------------------------------------
+       * TIMELINE
+       * ------------------------------------------
+       */
+
       const timeline = gsap.timeline({
         defaults: {
           ease: "none",
@@ -167,21 +138,75 @@ function Transition() {
 
         scrollTrigger: {
           trigger: section,
+
           start: "top top",
+
           end: () =>
-            `+=${Math.max(window.innerHeight * 3, 2200)}`,
+            `+=${Math.max(
+              window.innerHeight * 3.1,
+              2300
+            )}`,
+
           pin: true,
-          scrub: 0.85,
+
+          scrub: 0.8,
+
           anticipatePin: 1,
+
           invalidateOnRefresh: true,
         },
       });
 
       /*
-        PHOTOS
-      */
+       * ------------------------------------------
+       * TITLE ENTERS
+       * ------------------------------------------
+       */
+
+      timeline.to(
+        ".transition-title",
+        {
+          opacity: 1,
+          scale: 1,
+          y: 0,
+
+          duration: 0.45,
+
+          ease: "power3.out",
+        },
+        0.05
+      );
+
+      /*
+       * ------------------------------------------
+       * SUBTITLE ENTERS
+       * ------------------------------------------
+       */
+
+      timeline.to(
+        ".transition-subtitle",
+        {
+          opacity: 1,
+          y: 0,
+
+          duration: 0.35,
+
+          ease: "power3.out",
+        },
+        0.22
+      );
+
+      /*
+       * ------------------------------------------
+       * PHOTOS EMERGE FROM CENTER
+       * ------------------------------------------
+       */
+
       photos.forEach((photo, index) => {
-        const layout = getLayout(index, photos.length);
+        const layout = getLayout(
+          index,
+          photos.length
+        );
 
         const targetX = () =>
           (layout.xVw * window.innerWidth) / 100;
@@ -189,35 +214,11 @@ function Transition() {
         const targetY = () =>
           (layout.yVh * window.innerHeight) / 100;
 
-        /*
-          Slightly staggered entrance.
-          Every image begins from the same central point.
-        */
         const enterStart =
-          0.08 + layout.stagger * 0.38;
+          0.08 + layout.stagger * 0.42;
 
-        /*
-          Exit timing is intentionally close together
-          so the whole composition feels like one movement.
-        */
-        const exitStart =
-          1.65 + layout.stagger * 0.07;
-
-        timeline.fromTo(
+        timeline.to(
           photo,
-          {
-            x: 0,
-            y: 0,
-            z: -1000,
-
-            scale: 0.02,
-
-            rotationX: layout.rotateX * 3,
-            rotationY: layout.rotateY * 3,
-            rotationZ: layout.rotateZ * 2,
-
-            opacity: 0,
-          },
           {
             x: targetX,
             y: targetY,
@@ -232,7 +233,7 @@ function Transition() {
 
             opacity: 1,
 
-            duration: 0.55,
+            duration: 0.58,
 
             ease: "power3.out",
 
@@ -240,28 +241,101 @@ function Transition() {
           },
           enterStart
         );
+      });
 
-        /*
-          Hold the photos around the typography,
-          then push them away from the composition.
-        */
+      /*
+       * ------------------------------------------
+       * HOLD
+       * ------------------------------------------
+       *
+       * Text + photographs remain together
+       * for a moment.
+       */
+
+      /*
+       * ------------------------------------------
+       * TITLE FADES BACK
+       * ------------------------------------------
+       */
+
+      timeline.to(
+        ".transition-title",
+        {
+          opacity: 0,
+
+          scale: 1.08,
+
+          y: -25,
+
+          duration: 0.45,
+
+          ease: "power3.in",
+        },
+        1.62
+      );
+
+      /*
+       * ------------------------------------------
+       * SUBTITLE FADES BACK
+       * ------------------------------------------
+       */
+
+      timeline.to(
+        ".transition-subtitle",
+        {
+          opacity: 0,
+
+          y: -12,
+
+          duration: 0.38,
+
+          ease: "power3.in",
+        },
+        1.68
+      );
+
+      /*
+       * ------------------------------------------
+       * PHOTOS LEAVE
+       * ------------------------------------------
+       */
+
+      photos.forEach((photo, index) => {
+        const layout = getLayout(
+          index,
+          photos.length
+        );
+
+        const targetX = () =>
+          (layout.xVw * window.innerWidth) / 100;
+
+        const targetY = () =>
+          (layout.yVh * window.innerHeight) / 100;
+
+        const exitStart =
+          1.58 + layout.stagger * 0.045;
+
         timeline.to(
           photo,
           {
-            x: () => targetX() * 1.55,
-            y: () => targetY() * 1.55,
+            x: () =>
+              targetX() * 1.55,
+
+            y: () =>
+              targetY() * 1.55,
 
             z: layout.z + 500,
 
-            scale: layout.scale * 0.45,
+            scale:
+              layout.scale * 0.42,
 
             rotationX:
               layout.rotateX +
-              (index % 2 === 0 ? 20 : -20),
+              (index % 2 === 0 ? 18 : -18),
 
             rotationY:
               layout.rotateY +
-              (index % 2 === 0 ? 30 : -30),
+              (index % 2 === 0 ? 28 : -28),
 
             rotationZ:
               layout.rotateZ +
@@ -278,69 +352,29 @@ function Transition() {
       });
 
       /*
-        TITLE
-      */
+       * ------------------------------------------
+       * BACKGROUND GRID
+       * ------------------------------------------
+       */
 
       timeline.fromTo(
-        ".transition-title-line span",
+        ".transition-grid",
         {
-          yPercent: 115,
+          opacity: 0.2,
         },
         {
-          yPercent: 0,
+          opacity: 0.7,
 
-          duration: 0.42,
-
-          stagger: 0.07,
-
-          ease: "power4.out",
-        },
-        0.42
-      );
-
-      /*
-        SUBTITLE
-      */
-
-      timeline.fromTo(
-        ".transition-subtitle",
-        {
-          opacity: 0,
-          y: 18,
-        },
-        {
-          opacity: 1,
-          y: 0,
-
-          duration: 0.32,
-
-          ease: "power3.out",
-        },
-        0.78
-      );
-
-      /*
-        TOP HUD
-      */
-
-      timeline.fromTo(
-        ".transition-top",
-        {
-          opacity: 0,
-          y: -8,
-        },
-        {
-          opacity: 1,
-          y: 0,
-
-          duration: 0.25,
+          duration: 2.5,
         },
         0
       );
 
       /*
-        BOTTOM HUD
-      */
+       * ------------------------------------------
+       * BOTTOM LINE
+       * ------------------------------------------
+       */
 
       timeline.fromTo(
         ".transition-line",
@@ -350,10 +384,16 @@ function Transition() {
         {
           scaleX: 1,
 
-          duration: 2.7,
+          duration: 2.5,
         },
         0
       );
+
+      /*
+       * ------------------------------------------
+       * BOTTOM HUD
+       * ------------------------------------------
+       */
 
       timeline.fromTo(
         ".transition-meta",
@@ -369,24 +409,7 @@ function Transition() {
 
           ease: "power3.out",
         },
-        0.18
-      );
-
-      /*
-        GRID
-      */
-
-      timeline.fromTo(
-        ".transition-grid",
-        {
-          opacity: 0.25,
-        },
-        {
-          opacity: 0.7,
-
-          duration: 2.8,
-        },
-        0
+        0.12
       );
 
       ScrollTrigger.refresh();
@@ -422,12 +445,9 @@ function Transition() {
                 style={{
                   left: "50%",
                   top: "50%",
-
                   width: layout.width,
-
                   aspectRatio:
                     layout.aspectRatio,
-
                   zIndex: layout.zIndex,
                 }}
               >
@@ -444,14 +464,11 @@ function Transition() {
         </div>
       </div>
 
-      {/* TOP CAMERA HUD */}
       <div className="transition-top">
         <span>NIPPON NITYA</span>
-
         <span>SELECTED FRAMES</span>
       </div>
 
-      {/* CENTER TYPOGRAPHY */}
       <div className="transition-content">
         <div className="transition-title">
           <div className="transition-title-line">
@@ -473,7 +490,6 @@ function Transition() {
         </p>
       </div>
 
-      {/* BOTTOM CAMERA HUD */}
       <div className="transition-bottom">
         <div className="transition-line" />
 
