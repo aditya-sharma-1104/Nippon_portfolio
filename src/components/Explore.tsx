@@ -5,7 +5,12 @@ import "./Explore.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const categories = ["PEOPLE", "PLACES", "MOMENTS", "NATURE"];
+const categories = [
+  "01- MODEL",
+  "02- CONCERT",
+  "03- COMMERCIAL",
+  "04- MOMENTS",
+];
 
 function Explore() {
   const exploreRef = useRef<HTMLElement>(null);
@@ -67,15 +72,19 @@ function Explore() {
           </h2>
           
           <div className="explore-categories">
-            {categories.map((cat, idx) => (
-              <div key={idx} className="category-item">
-                <span className="category-number">0{idx + 1}</span>
-                <button className="category-btn">
-                  <span className="btn-text">{cat}</span>
-                  <span className="btn-hover-text">{cat}</span>
-                </button>
-              </div>
-            ))}
+            {categories.map((cat, idx) => {
+              const [number, label] = cat.split("- ");
+
+              return (
+                <div key={idx} className="category-item">
+                  <span className="category-number">{number}</span>
+                  <button className="category-btn">
+                    <span className="btn-text">{label}</span>
+                    <span className="btn-hover-text">{label}</span>
+                  </button>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
