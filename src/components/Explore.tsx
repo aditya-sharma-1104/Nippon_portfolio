@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "./Explore.css";
@@ -6,19 +7,19 @@ import "./Explore.css";
 gsap.registerPlugin(ScrollTrigger);
 
 const categories = [
-  "01- MODEL",
-  "02- CONCERT",
-  "03- COMMERCIAL",
-  "04- MOMENTS",
+  { label: "01- MODEL", path: "/model" },
+  { label: "02- CONCERT", path: "/concert" },
+  { label: "03- COMMERCIAL", path: "/commercial" },
+  { label: "04- MOMENTS", path: "/moments" },
 ];
 
 function Explore() {
   const exploreRef = useRef<HTMLElement>(null);
-  const textRef = useRef<HTMLDivElement>(null);
-  
+
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.fromTo(".explore-title-word",
+      gsap.fromTo(
+        ".explore-title-word",
         { y: 100, opacity: 0 },
         {
           y: 0,
@@ -29,11 +30,12 @@ function Explore() {
           scrollTrigger: {
             trigger: exploreRef.current,
             start: "top 75%",
-          }
+          },
         }
       );
-      
-      gsap.fromTo(".category-item",
+
+      gsap.fromTo(
+        ".category-item",
         { opacity: 0, x: -30 },
         {
           opacity: 1,
@@ -44,11 +46,11 @@ function Explore() {
           scrollTrigger: {
             trigger: ".explore-categories",
             start: "top 85%",
-          }
+          },
         }
       );
     }, exploreRef);
-    
+
     return () => ctx.revert();
   }, []);
 
@@ -58,9 +60,9 @@ function Explore() {
         <div className="explore-top">
           <span className="explore-small">MOVE THROUGH THE FRAME</span>
         </div>
-        
+
         <div className="explore-content">
-          <h2 className="explore-title" ref={textRef}>
+          <h2 className="explore-title">
             <div className="title-line">
               <span className="explore-title-word">What</span>
               <span className="explore-title-word">do</span>
@@ -70,18 +72,18 @@ function Explore() {
               <span className="explore-title-word">see?</span>
             </div>
           </h2>
-          
+
           <div className="explore-categories">
             {categories.map((cat, idx) => {
-              const [number, label] = cat.split("- ");
+              const [number, label] = cat.label.split("- ");
 
               return (
                 <div key={idx} className="category-item">
                   <span className="category-number">{number}</span>
-                  <button className="category-btn">
+                  <Link to={cat.path} className="category-btn">
                     <span className="btn-text">{label}</span>
                     <span className="btn-hover-text">{label}</span>
-                  </button>
+                  </Link>
                 </div>
               );
             })}

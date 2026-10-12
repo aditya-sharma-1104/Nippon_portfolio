@@ -1,0 +1,478 @@
+.commercial-page {
+  min-height: 100vh;
+  background: #080808;
+  color: #f2f1ed;
+  overflow: hidden;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.commercial-header {
+  padding: 28px 5vw 0;
+}
+
+.commercial-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 25px;
+  border-bottom: 1px solid rgba(242, 241, 237, 0.14);
+}
+
+.commercial-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #f2f1ed;
+  text-decoration: none;
+  font-family: var(--font-sans);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+}
+
+.commercial-back-arrow {
+  font-size: 15px;
+  transition: transform 0.3s ease;
+}
+
+.commercial-back:hover .commercial-back-arrow {
+  transform: translateX(-5px);
+}
+
+.commercial-count {
+  font-family: var(--font-sans);
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  opacity: 0.45;
+}
+
+.commercial-intro {
+  padding: 12vh 0 10vh;
+}
+
+.commercial-kicker {
+  margin: 0 0 25px;
+  font-family: var(--font-sans);
+  font-size: 8px;
+  letter-spacing: 0.25em;
+  opacity: 0.5;
+}
+
+.commercial-kicker span {
+  margin: 0 8px;
+}
+
+.commercial-intro h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 13vw, 12rem);
+  font-weight: 400;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+}
+
+.commercial-intro-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 55px;
+}
+
+.commercial-intro-bottom p {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  line-height: 1.8;
+  letter-spacing: 0.04em;
+  opacity: 0.48;
+}
+
+.commercial-intro-bottom span {
+  font-family: var(--font-sans);
+  font-size: 7px;
+  letter-spacing: 0.2em;
+  opacity: 0.4;
+}
+
+/* =========================
+   GALLERY
+========================= */
+
+.commercial-gallery {
+  position: relative;
+  width: 100%;
+  padding: 2vh 5vw 15vw;
+}
+
+/* Card 01 */
+.commercial-card-1 {
+  width: 68%;
+  margin-left: 4%;
+}
+
+/* Card 02 */
+.commercial-card-2 {
+  width: 76%;
+  margin-left: auto;
+  margin-right: 2%;
+  margin-top: 15vw;
+}
+
+/* =========================
+   CARD DETAILS
+========================= */
+
+.commercial-details {
+  display: grid;
+  grid-template-columns: 90px 1fr auto;
+  align-items: end;
+  gap: 25px;
+  margin-bottom: 16px;
+}
+
+.commercial-frame-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.commercial-frame-info span {
+  font-family: var(--font-sans);
+  font-size: 7px;
+  letter-spacing: 0.2em;
+  opacity: 0.4;
+}
+
+.commercial-frame-info strong {
+  font-family: var(--font-display);
+  font-size: 25px;
+  font-weight: 400;
+}
+
+.commercial-title h2 {
+  margin: 0 0 5px;
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.17em;
+}
+
+.commercial-title p {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 7px;
+  letter-spacing: 0.15em;
+  opacity: 0.4;
+}
+
+.commercial-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-sans);
+  font-size: 7px;
+  letter-spacing: 0.16em;
+  opacity: 0.4;
+}
+
+.commercial-status i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #f2f1ed;
+  animation: commercialPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes commercialPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* =========================
+   VIDEO
+========================= */
+
+.commercial-video-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #111;
+}
+
+.commercial-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.commercial-video-wrap:hover .commercial-video {
+  transform: scale(1.025);
+}
+
+/* =========================
+   VIDEO HUD
+========================= */
+
+.commercial-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 17px;
+  pointer-events: none;
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 7px;
+  letter-spacing: 0.18em;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.7);
+}
+
+.commercial-rec {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.commercial-rec i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+/* =========================
+   FOCUS MARK
+========================= */
+
+.commercial-focus {
+  position: absolute;
+  z-index: 3;
+  inset: 50% auto auto 50%;
+  width: 30px;
+  height: 30px;
+  transform: translate(-50%, -50%);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.commercial-focus::before,
+.commercial-focus::after {
+  content: "";
+  position: absolute;
+  background: #fff;
+}
+
+.commercial-focus::before {
+  width: 1px;
+  height: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.commercial-focus::after {
+  width: 100%;
+  height: 1px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.commercial-focus span {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-color: #fff;
+  border-style: solid;
+}
+
+.commercial-focus span:nth-child(1) {
+  top: 0;
+  left: 0;
+  border-width: 1px 0 0 1px;
+}
+
+.commercial-focus span:nth-child(2) {
+  top: 0;
+  right: 0;
+  border-width: 1px 1px 0 0;
+}
+
+.commercial-focus span:nth-child(3) {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 1px 1px;
+}
+
+.commercial-focus span:nth-child(4) {
+  right: 0;
+  bottom: 0;
+  border-width: 0 1px 1px 0;
+}
+
+/* =========================
+   CORNERS
+========================= */
+
+.commercial-corner {
+  position: absolute;
+  z-index: 4;
+  width: 24px;
+  height: 24px;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.commercial-corner.top-left {
+  top: 15px;
+  left: 15px;
+  border-top: 1px solid #fff;
+  border-left: 1px solid #fff;
+}
+
+.commercial-corner.top-right {
+  top: 15px;
+  right: 15px;
+  border-top: 1px solid #fff;
+  border-right: 1px solid #fff;
+}
+
+.commercial-corner.bottom-left {
+  bottom: 15px;
+  left: 15px;
+  border-bottom: 1px solid #fff;
+  border-left: 1px solid #fff;
+}
+
+.commercial-corner.bottom-right {
+  right: 15px;
+  bottom: 15px;
+  border-right: 1px solid #fff;
+  border-bottom: 1px solid #fff;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.commercial-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin: 0 5vw;
+  padding: 35px 0;
+  border-top: 1px solid rgba(242, 241, 237, 0.14);
+}
+
+.commercial-footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.commercial-footer-brand strong,
+.commercial-footer-brand span,
+.commercial-return {
+  font-family: var(--font-sans);
+  font-size: 8px;
+  letter-spacing: 0.18em;
+}
+
+.commercial-footer-brand strong {
+  font-weight: 500;
+}
+
+.commercial-footer-brand span {
+  opacity: 0.4;
+}
+
+.commercial-return {
+  color: #f2f1ed;
+  text-decoration: none;
+}
+
+.commercial-return span {
+  margin-left: 7px;
+  font-size: 13px;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 700px) {
+  .commercial-header {
+    padding: 22px 20px 0;
+  }
+
+  .commercial-intro {
+    padding: 75px 0 70px;
+  }
+
+  .commercial-intro h1 {
+    font-size: clamp(3.5rem, 19vw, 7rem);
+  }
+
+  .commercial-intro-bottom {
+    display: block;
+    margin-top: 35px;
+  }
+
+  .commercial-intro-bottom span {
+    display: block;
+    margin-top: 30px;
+  }
+
+  .commercial-gallery {
+    padding: 0 20px 100px;
+  }
+
+  .commercial-card-1,
+  .commercial-card-2 {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .commercial-card-2 {
+    margin-top: 100px;
+  }
+
+  .commercial-details {
+    grid-template-columns: 55px 1fr;
+    gap: 15px;
+  }
+
+  .commercial-status {
+    display: none;
+  }
+
+  .commercial-video-wrap {
+    aspect-ratio: 16 / 10;
+  }
+
+  .commercial-footer {
+    margin: 0 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .commercial-status i {
+    animation: none;
+  }
+
+  .commercial-video {
+    transition: none;
+  }
+}
